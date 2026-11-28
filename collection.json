@@ -9,8 +9,8 @@
     "intrusive-memory"
   ],
   "formatVersion": "1.0",
-  "revision": 34,
-  "generatedAt": "2026-10-21T05:54:00Z",
+  "revision": 39,
+  "generatedAt": "2026-11-28T15:56:48Z",
   "generatedBy": {
     "name": "Intrusive Memory"
   },
@@ -27,7 +27,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftAcervo/blob/main/README.md",
       "versions": [
         {
-          "version": "0.12.0",
+          "version": "0.25.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -67,9 +67,62 @@
         }
       ],
       "dependencies": {
-        "apple/swift-argument-parser": "upToNextMajor: 1.7.1",
+        "apple/swift-argument-parser": "upToNextMajor: 1.8.0",
         "jkandzi/Progress.swift": "upToNextMajor: 0.4.0"
       }
+    },
+    {
+      "url": "https://github.com/intrusive-memory/SwiftAmbiente.git",
+      "summary": "Atmospheric and foley background-bed generation for Apple Silicon. The ambience counterpart to SwiftVoxAlta.",
+      "keywords": [
+        "ambience",
+        "foley",
+        "audio",
+        "mlx",
+        "apple-silicon"
+      ],
+      "readmeURL": "https://github.com/intrusive-memory/SwiftAmbiente/blob/main/README.md",
+      "versions": [
+        {
+          "version": "0.3.0",
+          "manifests": {
+            "6.2": {
+              "toolsVersion": "6.2",
+              "packageName": "SwiftAmbiente",
+              "targets": [
+                {
+                  "name": "SwiftAmbiente",
+                  "moduleName": "SwiftAmbiente"
+                }
+              ],
+              "products": [
+                {
+                  "name": "SwiftAmbiente",
+                  "type": {
+                    "library": [
+                      "automatic"
+                    ]
+                  },
+                  "targets": [
+                    "SwiftAmbiente"
+                  ]
+                }
+              ],
+              "minimumPlatformVersions": [
+                {
+                  "name": "macOS",
+                  "version": "26.0"
+                },
+                {
+                  "name": "iOS",
+                  "version": "26.0"
+                }
+              ]
+            }
+          },
+          "defaultToolsVersion": "6.2"
+        }
+      ]
     },
     {
       "url": "https://github.com/intrusive-memory/SwiftBruja.git",
@@ -83,7 +136,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftBruja/blob/main/README.md",
       "versions": [
         {
-          "version": "1.6.3",
+          "version": "1.13.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -111,10 +164,6 @@
                 {
                   "name": "macOS",
                   "version": "26.0"
-                },
-                {
-                  "name": "iOS",
-                  "version": "26.0"
                 }
               ]
             }
@@ -123,11 +172,11 @@
         }
       ],
       "dependencies": {
-        "ml-explore/mlx-swift": "upToNextMajor: 0.31.3",
-        "ml-explore/mlx-swift-lm": "upToNextMajor: 3.31.3",
-        "DePasqualeOrg/swift-tokenizers-mlx": "upToNextMajor: 0.3.0",
-        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.12.0",
-        "apple/swift-argument-parser": "upToNextMajor: 1.7.1"
+        "ml-explore/mlx-swift": "upToNextMajor: 0.33.0",
+        "ml-explore/mlx-swift-lm": "upToNextMajor: 3.33.0",
+        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.25.0",
+        "apple/swift-argument-parser": "upToNextMajor: 1.7.1",
+        "DePasqualeOrg/swift-tokenizers": "upToNextMinor: 0.7.5"
       }
     },
     {
@@ -191,6 +240,89 @@
       }
     },
     {
+      "url": "https://github.com/intrusive-memory/SwiftDossier.git",
+      "summary": "Read, write, validate and render .dossier character bundles (the dossier-format reference implementation), plus the dossier CLI.",
+      "keywords": [
+        "dossier",
+        "character",
+        "bundle",
+        "screenplay",
+        "cli"
+      ],
+      "readmeURL": "https://github.com/intrusive-memory/SwiftDossier/blob/main/README.md",
+      "versions": [
+        {
+          "version": "0.9.0",
+          "manifests": {
+            "6.2": {
+              "toolsVersion": "6.2",
+              "packageName": "SwiftDossier",
+              "targets": [
+                {
+                  "name": "Dossier",
+                  "moduleName": "Dossier"
+                },
+                {
+                  "name": "DossierCore",
+                  "moduleName": "DossierCore"
+                },
+                {
+                  "name": "DossierUI",
+                  "moduleName": "DossierUI"
+                }
+              ],
+              "products": [
+                {
+                  "name": "DossierCore",
+                  "type": {
+                    "library": [
+                      "automatic"
+                    ]
+                  },
+                  "targets": [
+                    "DossierCore"
+                  ]
+                },
+                {
+                  "name": "Dossier",
+                  "type": {
+                    "library": [
+                      "automatic"
+                    ]
+                  },
+                  "targets": [
+                    "Dossier"
+                  ]
+                },
+                {
+                  "name": "DossierUI",
+                  "type": {
+                    "library": [
+                      "automatic"
+                    ]
+                  },
+                  "targets": [
+                    "DossierUI"
+                  ]
+                }
+              ],
+              "minimumPlatformVersions": [
+                {
+                  "name": "macOS",
+                  "version": "26.0"
+                },
+                {
+                  "name": "iOS",
+                  "version": "26.0"
+                }
+              ]
+            }
+          },
+          "defaultToolsVersion": "6.2"
+        }
+      ]
+    },
+    {
       "url": "https://github.com/intrusive-memory/SwiftEchada.git",
       "summary": "AI-powered cast management for screenplay projects: designs on-device custom voices from text prompts (via SwiftVoxAlta) and keeps the cast in CAST.md (via SwiftReparto). Library plus the echada CLI.",
       "keywords": [
@@ -203,7 +335,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftEchada/blob/main/README.md",
       "versions": [
         {
-          "version": "0.10.6",
+          "version": "3.2.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -230,11 +362,11 @@
               "minimumPlatformVersions": [
                 {
                   "name": "macOS",
-                  "version": "26.0"
+                  "version": "27.0"
                 },
                 {
                   "name": "iOS",
-                  "version": "26.0"
+                  "version": "27.0"
                 }
               ]
             }
@@ -243,9 +375,19 @@
         }
       ],
       "dependencies": {
+        "intrusive-memory/SwiftProyecto": "upToNextMajor: 5.4.0",
+        "intrusive-memory/SwiftReparto": "upToNextMajor: 0.2.1",
+        "intrusive-memory/SwiftVoxAlta": "upToNextMajor: 0.15.0",
+        "intrusive-memory/SwiftHablare": "upToNextMajor: 7.1.0",
+        "intrusive-memory/SwiftHablareOnce": "upToNextMajor: 0.2.0",
+        "intrusive-memory/SwiftOnce": "upToNextMajor: 1.1.1",
+        "intrusive-memory/SwiftLlavero": "upToNextMajor: 0.1.0-beta.2",
         "apple/swift-argument-parser": "upToNextMajor: 1.7.1",
+        "jpsim/Yams": "upToNextMajor: 6.2.2",
         "ml-explore/mlx-swift": "upToNextMajor: 0.31.3",
-        "ml-explore/mlx-swift-lm": "upToNextMajor: 3.31.3"
+        "ml-explore/mlx-swift-lm": "upToNextMajor: 3.31.3",
+        "intrusive-memory/mlx-audio-swift": "upToNextMajor: 0.10.0",
+        "intrusive-memory/vox-format": "upToNextMajor: 0.4.1"
       }
     },
     {
@@ -262,7 +404,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftEscribo/blob/main/README.md",
       "versions": [
         {
-          "version": "0.5.0",
+          "version": "0.8.1",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -302,7 +444,7 @@
         }
       ],
       "dependencies": {
-        "swiftlang/swift-markdown": "upToNextMajor: 0.8.0"
+        "swiftlang/swift-markdown": "upToNextMajor: 0.9.0"
       }
     },
     {
@@ -419,7 +561,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftHablare/blob/main/README.md",
       "versions": [
         {
-          "version": "6.1.0",
+          "version": "7.1.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -458,7 +600,65 @@
           "defaultToolsVersion": "6.2"
         }
       ],
-      "dependencies": {}
+      "dependencies": {
+        "intrusive-memory/SwiftFijos": "upToNextMajor: 1.4.1",
+        "intrusive-memory/SwiftCompartido": "upToNextMajor: 7.4.0",
+        "intrusive-memory/vox-format": "upToNextMajor: 0.4.1",
+        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.25.0"
+      }
+    },
+    {
+      "url": "https://github.com/intrusive-memory/SwiftHablareOnce.git",
+      "summary": "ElevenLabs voice provider plugin for SwiftHablare, using SwiftOnce as the HTTP client.",
+      "keywords": [
+        "tts",
+        "elevenlabs",
+        "voice",
+        "plugin",
+        "speech"
+      ],
+      "readmeURL": "https://github.com/intrusive-memory/SwiftHablareOnce/blob/main/README.md",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "manifests": {
+            "6.2": {
+              "toolsVersion": "6.2",
+              "packageName": "SwiftHablareOnce",
+              "targets": [
+                {
+                  "name": "SwiftHablareOnce",
+                  "moduleName": "SwiftHablareOnce"
+                }
+              ],
+              "products": [
+                {
+                  "name": "SwiftHablareOnce",
+                  "type": {
+                    "library": [
+                      "automatic"
+                    ]
+                  },
+                  "targets": [
+                    "SwiftHablareOnce"
+                  ]
+                }
+              ],
+              "minimumPlatformVersions": [
+                {
+                  "name": "macOS",
+                  "version": "26.0"
+                },
+                {
+                  "name": "iOS",
+                  "version": "26.0"
+                }
+              ]
+            }
+          },
+          "defaultToolsVersion": "6.2"
+        }
+      ]
     },
     {
       "url": "https://github.com/intrusive-memory/SwiftOnce.git",
@@ -473,7 +673,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftOnce/blob/main/README.md",
       "versions": [
         {
-          "version": "0.2.0",
+          "version": "1.1.1",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -515,6 +715,59 @@
       "dependencies": {}
     },
     {
+      "url": "https://github.com/intrusive-memory/SwiftPersonaje.git",
+      "summary": "One command per step from a name in a screenplay to a finished .dossier character bundle. The personaje CLI and the library behind the Personaje app.",
+      "keywords": [
+        "character",
+        "dossier",
+        "screenplay",
+        "cli",
+        "casting"
+      ],
+      "readmeURL": "https://github.com/intrusive-memory/SwiftPersonaje/blob/main/README.md",
+      "versions": [
+        {
+          "version": "0.3.0",
+          "manifests": {
+            "6.2": {
+              "toolsVersion": "6.2",
+              "packageName": "SwiftPersonaje",
+              "targets": [
+                {
+                  "name": "SwiftPersonaje",
+                  "moduleName": "SwiftPersonaje"
+                }
+              ],
+              "products": [
+                {
+                  "name": "SwiftPersonaje",
+                  "type": {
+                    "library": [
+                      "automatic"
+                    ]
+                  },
+                  "targets": [
+                    "SwiftPersonaje"
+                  ]
+                }
+              ],
+              "minimumPlatformVersions": [
+                {
+                  "name": "macOS",
+                  "version": "26.0"
+                },
+                {
+                  "name": "iOS",
+                  "version": "26.0"
+                }
+              ]
+            }
+          },
+          "defaultToolsVersion": "6.2"
+        }
+      ]
+    },
+    {
       "url": "https://github.com/intrusive-memory/SwiftProyecto.git",
       "summary": "Project metadata management, file discovery, and PROJECT.md parsing for screenplay projects.",
       "keywords": [
@@ -526,7 +779,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftProyecto/blob/main/README.md",
       "versions": [
         {
-          "version": "3.5.3",
+          "version": "5.5.2",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -567,7 +820,9 @@
       ],
       "dependencies": {
         "marcprux/universal": "upToNextMajor: 5.3.0",
-        "apple/swift-argument-parser": "upToNextMajor: 1.7.1"
+        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.25.0",
+        "intrusive-memory/SwiftCompartido": "upToNextMajor: 7.4.0",
+        "apple/swift-argument-parser": "upToNextMajor: 1.8.2"
       }
     },
     {
@@ -583,7 +838,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftReparto/blob/main/README.md",
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.4.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -621,7 +876,11 @@
           },
           "defaultToolsVersion": "6.2"
         }
-      ]
+      ],
+      "dependencies": {
+        "jpsim/Yams": "upToNextMajor: 6.2.2",
+        "apple/swift-argument-parser": "upToNextMajor: 1.7.1"
+      }
     },
     {
       "url": "https://github.com/intrusive-memory/SwiftRepositorio.git",
@@ -636,7 +895,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftRepositorio/blob/main/README.md",
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.2.1",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -645,10 +904,6 @@
                 {
                   "name": "SwiftRepositorio",
                   "moduleName": "SwiftRepositorio"
-                },
-                {
-                  "name": "Clibgit2",
-                  "moduleName": "Clibgit2"
                 }
               ],
               "products": [
@@ -693,7 +948,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftSecuencia/blob/main/README.md",
       "versions": [
         {
-          "version": "3.2.4",
+          "version": "4.0.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -733,13 +988,13 @@
         }
       ],
       "dependencies": {
-        "intrusive-memory/SwiftCompartido": "upToNextMajor: 7.0.2",
+        "intrusive-memory/SwiftCompartido": "upToNextMajor: 7.4.0",
         "intrusive-memory/SwiftFijos": "upToNextMajor: 1.4.1",
-        "orchetect/swift-timecode": "from: 3.0.0",
+        "orchetect/swift-timecode": "from: 3.1.4",
         "mattt/WebVTT": "from: 1.0.0",
-        "apple/swift-argument-parser": "from: 1.3.0",
+        "apple/swift-argument-parser": "from: 1.8.2",
         "marcprux/universal": "from: 5.3.0",
-        "TheAcharya/pipeline-neo": "from: 2.0.0"
+        "TheAcharya/OpenFCPXMLKit": "from: 3.3.15"
       }
     },
     {
@@ -755,7 +1010,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftTuberia/blob/main/README.md",
       "versions": [
         {
-          "version": "0.6.5",
+          "version": "0.10.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -795,9 +1050,9 @@
         }
       ],
       "dependencies": {
-        "ml-explore/mlx-swift": "upToNextMajor: 0.31.3",
-        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.11.1",
-        "DePasqualeOrg/swift-tokenizers": "upToNextMajor: 0.5.0"
+        "ml-explore/mlx-swift": "upToNextMajor: 0.33.0",
+        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.25.0",
+        "DePasqualeOrg/swift-tokenizers": "upToNextMinor: 0.7.5"
       }
     },
     {
@@ -813,7 +1068,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftVinetas/blob/main/README.md",
       "versions": [
         {
-          "version": "0.26.0",
+          "version": "0.27.2",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -853,18 +1108,18 @@
         }
       ],
       "dependencies": {
-        "intrusive-memory/flux-2-swift-mlx": "upToNextMajor: 3.4.3",
+        "intrusive-memory/flux-2-swift-mlx": "upToNextMajor: 3.5.0",
         "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.25.0",
-        "intrusive-memory/SwiftTuberia": "upToNextMajor: 0.9.0",
-        "intrusive-memory/pixart-swift-mlx": "upToNextMajor: 0.8.2",
-        "intrusive-memory/glosa-av": "upToNextMajor: 0.9.0",
+        "intrusive-memory/SwiftTuberia": "upToNextMajor: 0.10.0",
+        "intrusive-memory/pixart-swift-mlx": "upToNextMajor: 0.10.0",
+        "intrusive-memory/glosa-av": "upToNextMajor: 0.12.0",
         "intrusive-memory/SwiftCompartido": "upToNextMajor: 7.4.0",
         "marcprux/universal": "from: 5.3.0",
-        "apple/swift-argument-parser": "from: 1.7.1",
-        "DePasqualeOrg/swift-tokenizers": "upToNextMinor: 0.7.1",
-        "apple/swift-certificates": "from: 1.0.0",
-        "apple/swift-crypto": "from: 3.0.0",
-        "apple/swift-asn1": "from: 1.0.0"
+        "apple/swift-argument-parser": "from: 1.8.2",
+        "DePasqualeOrg/swift-tokenizers": "upToNextMinor: 0.7.5",
+        "apple/swift-certificates": "from: 1.21.1",
+        "apple/swift-crypto": "from: 3.15.1",
+        "apple/swift-asn1": "from: 1.7.4"
       }
     },
     {
@@ -881,7 +1136,7 @@
       "readmeURL": "https://github.com/intrusive-memory/SwiftVoxAlta/blob/main/README.md",
       "versions": [
         {
-          "version": "0.10.5",
+          "version": "0.15.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -921,12 +1176,12 @@
         }
       ],
       "dependencies": {
-        "intrusive-memory/SwiftHablare": "upToNextMajor: 6.1.0",
-        "intrusive-memory/mlx-audio-swift": "upToNextMajor: 0.7.0",
-        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.12.0",
-        "intrusive-memory/SwiftTuberia": "upToNextMajor: 0.6.5",
-        "apple/swift-argument-parser": "upToNextMajor: 1.7.1",
-        "intrusive-memory/vox-format": "upToNextMajor: 0.3.1"
+        "intrusive-memory/SwiftHablare": "upToNextMajor: 7.1.0",
+        "intrusive-memory/mlx-audio-swift": "upToNextMajor: 0.10.0",
+        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.25.0",
+        "intrusive-memory/SwiftTuberia": "upToNextMajor: 0.9.0",
+        "apple/swift-argument-parser": "upToNextMajor: 1.8.2",
+        "intrusive-memory/vox-format": "upToNextMajor: 0.4.1"
       }
     },
     {
@@ -942,7 +1197,7 @@
       "readmeURL": "https://github.com/intrusive-memory/flux-2-swift-mlx/blob/main/README.md",
       "versions": [
         {
-          "version": "3.1.0",
+          "version": "3.5.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -997,11 +1252,11 @@
         }
       ],
       "dependencies": {
-        "ml-explore/mlx-swift": "upToNextMajor: 0.31.3",
-        "apple/swift-argument-parser": "upToNextMajor: 1.7.1",
-        "DePasqualeOrg/swift-tokenizers": "upToNextMajor: 0.5.0",
-        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.12.0",
-        "marcprux/universal": "upToNextMajor: 5.3.0"
+        "ml-explore/mlx-swift": "upToNextMajor: 0.33.0",
+        "apple/swift-argument-parser": "upToNextMajor: 1.8.2",
+        "DePasqualeOrg/swift-tokenizers": "upToNextMinor: 0.7.5",
+        "intrusive-memory/SwiftTuberia": "upToNextMajor: 0.10.0",
+        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.25.0"
       }
     },
     {
@@ -1018,7 +1273,7 @@
       "readmeURL": "https://github.com/intrusive-memory/glosa-av/blob/main/README.md",
       "versions": [
         {
-          "version": "0.9.0",
+          "version": "0.12.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -1057,7 +1312,9 @@
           "defaultToolsVersion": "6.2"
         }
       ],
-      "dependencies": {}
+      "dependencies": {
+        "apple/swift-crypto": "unknown"
+      }
     },
     {
       "url": "https://github.com/intrusive-memory/glosa-tools.git",
@@ -1072,7 +1329,7 @@
       "readmeURL": "https://github.com/intrusive-memory/glosa-tools/blob/main/README.md",
       "versions": [
         {
-          "version": "0.5.2",
+          "version": "0.6.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -1125,7 +1382,15 @@
           },
           "defaultToolsVersion": "6.2"
         }
-      ]
+      ],
+      "dependencies": {
+        "intrusive-memory/glosa-av": "upToNextMajor: 0.10.0",
+        "intrusive-memory/SwiftCompartido": "upToNextMajor: 7.4.0",
+        "intrusive-memory/SwiftBruja": "upToNextMajor: 1.11.0",
+        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.25.0",
+        "apple/swift-argument-parser": "from: 1.7.1",
+        "jkandzi/Progress.swift": "from: 0.4.0"
+      }
     },
     {
       "url": "https://github.com/intrusive-memory/mlx-audio-swift.git",
@@ -1142,7 +1407,7 @@
       "readmeURL": "https://github.com/intrusive-memory/mlx-audio-swift/blob/main/README.md",
       "versions": [
         {
-          "version": "0.7.1",
+          "version": "0.10.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -1259,12 +1524,11 @@
       "dependencies": {
         "ml-explore/mlx-swift": "upToNextMajor: 0.31.3",
         "ml-explore/mlx-swift-lm": "upToNextMajor: 3.31.3",
-        "DePasqualeOrg/swift-tokenizers": "upToNextMajor: 0.5.0",
-        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.12.0",
+        "DePasqualeOrg/swift-tokenizers": "upToNextMinor: 0.7.1",
+        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.23.0",
         "apple/swift-numerics": "upToNextMajor: 1.1.1",
         "apple/swift-collections": "upToNextMajor: 1.4.1",
-        "apple/swift-crypto": "upToNextMajor: 4.5.0",
-        "ibireme/yyjson": "upToNextMajor: 0.12.0"
+        "apple/swift-crypto": "upToNextMajor: 4.5.0"
       }
     },
     {
@@ -1280,7 +1544,7 @@
       "readmeURL": "https://github.com/intrusive-memory/pixart-swift-mlx/blob/main/README.md",
       "versions": [
         {
-          "version": "0.6.0",
+          "version": "0.10.0",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
@@ -1320,8 +1584,9 @@
         }
       ],
       "dependencies": {
-        "intrusive-memory/SwiftTuberia": "upToNextMajor: 0.6.5",
-        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.11.1"
+        "intrusive-memory/SwiftTuberia": "upToNextMajor: 0.10.0",
+        "intrusive-memory/SwiftAcervo": "upToNextMajor: 0.25.0",
+        "DePasqualeOrg/swift-tokenizers": "upToNextMinor: 0.7.5"
       }
     },
     {
@@ -1337,7 +1602,7 @@
       "readmeURL": "https://github.com/intrusive-memory/vox-format/blob/main/README.md",
       "versions": [
         {
-          "version": "0.3.1",
+          "version": "0.4.1",
           "manifests": {
             "6.2": {
               "toolsVersion": "6.2",
