@@ -113,18 +113,23 @@ def remote(prefix):
     """{key: (etag, size)} for every object under prefix."""
     if S3:
         return remote_s3(prefix)
-    out, cursor = {}, None
+    # cf prints a bare list of at most 1,000 objects with no cursor, so page on with --start-after the last key
+    # until a page comes back empty. (Stopping at the first page dropped everything past 1,000.)
+    out, cursor, after = {}, None, None
     while True:
         args = ["r2", "objects", "list", "--bucket-name", BUCKET, "--prefix", prefix, "--per-page", "1000"]
         if cursor:
             args += ["--cursor", cursor]
+        elif after:
+            args += ["--start-after", after]
         d = json.loads(cf(*args).stdout or "[]")
         items = d if isinstance(d, list) else d.get("result", [])
+        if not items:
+            return out
         for o in items:
             out[o["key"]] = (o.get("etag", "").strip('"'), o.get("size"))
         cursor = None if isinstance(d, list) else (d.get("result_info") or {}).get("cursor")
-        if not cursor or not items:
-            return out
+        after = items[-1]["key"]
 
 
 def put(key, path):
