@@ -11,9 +11,12 @@
 <project> holds storyboards/<stem>/flipbook.html, built by the project's scripts/build-flipbook.py.
 `stage` writes a self-contained folder (index.html, frames/, thumbs/, audio.m4a) under STAGE/<show>/<slug>/.
 Only frames, thumbnails, audio and captions are copied: never prompts, notes, takes or sidecars.
-The site is R2 bucket vinetas-sequences behind Cloudflare Access. Everything goes through the cf CLI.
+The site is R2 bucket vinetas-sequences behind Cloudflare Access. The cache purge goes through the cf CLI.
+Bucket reads and writes go through cf too, unless R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY are set: then they
+use R2's S3 endpoint with the aws CLI. A token scoped to one bucket works only there; `cf r2 objects` needs
+account-wide R2 access. R2_S3_ENDPOINT overrides https://<account>.r2.cloudflarestorage.com.
 """
-import argparse, collections, glob, hashlib, html, json, os, re, shutil, subprocess, sys, urllib.error, urllib.request
+import argparse, collections, glob, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -79,8 +82,37 @@ def cf(*args, capture=True):
     return r
 
 
+# ---- R2 through its S3 endpoint, for a bucket-scoped token ----------------------------------------
+
+S3 = bool(os.environ.get("R2_ACCESS_KEY_ID") and os.environ.get("R2_SECRET_ACCESS_KEY"))
+
+
+def aws(*args, check=True):
+    """aws s3api against R2. The keys travel in the environment, never in the arguments."""
+    env = {**os.environ, "AWS_ACCESS_KEY_ID": os.environ["R2_ACCESS_KEY_ID"],
+           "AWS_SECRET_ACCESS_KEY": os.environ["R2_SECRET_ACCESS_KEY"],
+           "AWS_DEFAULT_REGION": "auto", "AWS_EC2_METADATA_DISABLED": "true", "AWS_PAGER": ""}
+    endpoint = os.environ.get("R2_S3_ENDPOINT") or f"https://{os.environ.get('CLOUDFLARE_ACCOUNT_ID', ACCOUNT)}.r2.cloudflarestorage.com"
+    r = subprocess.run(["aws", "s3api", *args, "--bucket", BUCKET, "--endpoint-url", endpoint, "--output", "json"],
+                       env=env, capture_output=True, text=True)
+    if check and r.returncode:
+        sys.exit(f"aws s3api {args[0]} failed: {(r.stderr or '').strip()[:400]}")
+    return r
+
+
+def remote_s3(prefix):
+    out = {}
+    r = aws("list-objects-v2", "--prefix", prefix)  # the CLI follows continuation tokens itself
+    for page in [json.loads(r.stdout)] if r.stdout.strip() else []:
+        for o in page.get("Contents") or []:
+            out[o["Key"]] = (o.get("ETag", "").strip('"'), o.get("Size"))
+    return out
+
+
 def remote(prefix):
     """{key: (etag, size)} for every object under prefix."""
+    if S3:
+        return remote_s3(prefix)
     out, cursor = {}, None
     while True:
         args = ["r2", "objects", "list", "--bucket-name", BUCKET, "--prefix", prefix, "--per-page", "1000"]
@@ -96,6 +128,9 @@ def remote(prefix):
 
 
 def put(key, path):
+    if S3:
+        aws("put-object", "--key", key, "--body", path, "--content-type", TYPES[os.path.splitext(path)[1]])
+        return
     cf("r2", "objects", "put", key, "--bucket-name", BUCKET, "--file", path,
        "--content-type", TYPES[os.path.splitext(path)[1]])
 
@@ -103,9 +138,15 @@ def put(key, path):
 def served_urls(prefix):
     """{key: [urls]} for the book's page as it is now in the bucket, with each file's ?v= version.
     Read before the page is replaced, because the edge cache holds the versioned URLs it named."""
-    r = subprocess.run(["cf", "r2", "objects", "get", prefix + "index.html", "--bucket-name", BUCKET],
-                       env={**os.environ, "CLOUDFLARE_ACCOUNT_ID": os.environ.get("CLOUDFLARE_ACCOUNT_ID", ACCOUNT)},
-                       capture_output=True, text=True)
+    if S3:
+        with tempfile.TemporaryDirectory() as d:
+            got = aws("get-object", "--key", prefix + "index.html", os.path.join(d, "index.html"), check=False)
+            text = open(os.path.join(d, "index.html"), encoding="utf-8").read() if got.returncode == 0 else ""
+        r = subprocess.CompletedProcess([], 1 if got.returncode else 0, text, "")
+    else:
+        r = subprocess.run(["cf", "r2", "objects", "get", prefix + "index.html", "--bucket-name", BUCKET],
+                           env={**os.environ, "CLOUDFLARE_ACCOUNT_ID": os.environ.get("CLOUDFLARE_ACCOUNT_ID", ACCOUNT)},
+                           capture_output=True, text=True)
     urls = collections.defaultdict(list)
     if r.returncode or "const DATA" not in r.stdout:
         return urls
@@ -127,6 +168,9 @@ def purge(keys, versioned):
 
 
 def delete(key):
+    if S3:
+        aws("delete-object", "--key", key)
+        return
     r = cf("r2", "objects", "delete", key, "--bucket-name", BUCKET, "--force")
     if "Aborted" in (r.stderr or ""):  # an aborted delete still exits 0
         sys.exit(f"delete of {key} was aborted")
