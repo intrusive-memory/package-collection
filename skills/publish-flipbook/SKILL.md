@@ -12,6 +12,7 @@ Stages a built flipbook as a self-contained folder, then uploads it to the priva
 - Storage: R2 bucket `vinetas-sequences`, key `<show>/<slug>/{index.html,audio.m4a,frames/,thumbs/}`
 - Gate: Cloudflare Access app "Vinetas Sequences". Sign-in is by emailed one-time code. Only the emails in the reusable policy "Allowed viewers" get in, and a session lasts 168 hours.
 - Tools: the `cf` CLI only, never Wrangler. The script sets `CLOUDFLARE_ACCOUNT_ID` itself.
+- CI with a bucket-scoped token: set `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (the S3 keys Cloudflare shows when the token is made) and the bucket reads and writes go through R2's S3 endpoint with the `aws` CLI. `cf r2 objects` refuses a token scoped to one bucket; it needs account-wide R2 access. The cache purge still uses `cf` and `CLOUDFLARE_API_TOKEN`.
 
 `S` below is this skill's folder. `P` is the project folder. `<stem>` is the episode, such as `episode-01`.
 
