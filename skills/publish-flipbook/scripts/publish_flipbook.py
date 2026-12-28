@@ -5,6 +5,7 @@
                               [--slate-title T] [--slate-sub T] [--slate-end T]
     publish_flipbook.py upload <show> <slug> [--dry-run]   send the staged book to R2, page last
     publish_flipbook.py live <show> <slug>                 bucket matches the staged book; the gate is closed
+    publish_flipbook.py link <show>                        refresh the episode picker in every staged book
     publish_flipbook.py list                               every book in the bucket
     publish_flipbook.py takedown <show> <slug> [--yes]     delete a book from the bucket
 
@@ -233,6 +234,51 @@ def slate_text(text, title):
             "end": both.group(1) if both else ""}
 
 
+def write_page(show, slug, public):
+    """Render a staged book's index.html from its data. True if the page changed."""
+    out = folder(show, slug)
+    first = os.path.join(out, public["frames"][0]["file"].split("?")[0])
+    blob = json.dumps(public, ensure_ascii=False).replace("</", "<\\/")
+    doc = open(os.path.join(HERE, "assets", "private-flipbook.html"), encoding="utf-8").read()
+    # __DATA__ goes last, so text inside a caption can't be read as a placeholder.
+    for key, value in (("__TITLE__", html.escape(public["title"])),
+                       ("__DESCRIPTION__", html.escape(f"A storyboard sequence, {len(public['frames'])} frames.")),
+                       ("__PATH__", f"{show}/{slug}"), ("__OG_IMAGE__", public["frames"][0]["file"]),
+                       ("__ASPECT__", f"{dimension(first, 'pixelWidth')}/{dimension(first, 'pixelHeight')}"),
+                       ("__DATA__", blob)):
+        doc = doc.replace(key, value)
+    page = os.path.join(out, "index.html")
+    if os.path.isfile(page) and open(page, encoding="utf-8").read() == doc:
+        return False
+    with open(page, "w", encoding="utf-8") as f:
+        f.write(doc)
+    return True
+
+
+def link_show(show):
+    """Give every staged book of the show the same episode list, in slug order. Rewrites pages only,
+    never frames or audio. Returns the slugs whose page changed."""
+    books = {}
+    for page in sorted(glob.glob(os.path.join(STAGE, show, "*", "index.html"))):
+        text = open(page, encoding="utf-8").read()
+        if re.search(r"^const DATA = \{", text, re.M):  # not a page some other tool staged here
+            books[os.path.basename(os.path.dirname(page))] = page_data(text, page)
+    episodes = [{"slug": s, "label": d["title"].partition(": ")[2] or d["title"]} for s, d in books.items()]
+    return [s for s, d in books.items() if write_page(show, s, {**d, "episodes": episodes})]
+
+
+def link(a):
+    if not SLUG.fullmatch(a.show) or not os.path.isdir(os.path.join(STAGE, a.show)):
+        sys.exit(f"nothing staged for {a.show}")
+    changed = link_show(a.show)
+    problems = [f"{s}: {p}" for s in changed for p in check_stage(folder(a.show, s))]
+    for p in problems:
+        print("PROBLEM:", p)
+    if problems:
+        sys.exit(1)
+    print(f"{len(changed)} pages changed" + (", upload each: " + ", ".join(changed) if changed else ""))
+
+
 def stage(a):
     project, stem = os.path.abspath(a.project), a.stem
     show, slug = a.show or os.path.basename(project), a.slug or stem
@@ -265,17 +311,8 @@ def stage(a):
               "endSlate": data.get("endSlate"), "slate": slate,
               "credit": default_credit(src, data["frames"]) if a.credit is None else a.credit}
 
-    blob = json.dumps(public, ensure_ascii=False).replace("</", "<\\/")
-    doc = open(os.path.join(HERE, "assets", "private-flipbook.html"), encoding="utf-8").read()
-    # __DATA__ goes last, so text inside a caption can't be read as a placeholder.
-    for key, value in (("__TITLE__", html.escape(data["title"])),
-                       ("__DESCRIPTION__", html.escape(f"A storyboard sequence, {len(frames)} frames.")),
-                       ("__PATH__", f"{show}/{slug}"), ("__OG_IMAGE__", frames[0]["file"]),
-                       ("__ASPECT__", f"{dimension(first, 'pixelWidth')}/{dimension(first, 'pixelHeight')}"),
-                       ("__DATA__", blob)):
-        doc = doc.replace(key, value)
-    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-        f.write(doc)
+    write_page(show, slug, public)
+    linked = link_show(show)
 
     problems = check_stage(out)
     for p in problems:
@@ -287,6 +324,9 @@ def stage(a):
     print(f"{len(frames)} frames, {len(public['cues'])} captions, audio: {'yes' if audio else 'no'}, {size / 1e6:.1f} MB")
     print("credit:", public["credit"] or "(none)")
     print("slate:", json.dumps(slate, ensure_ascii=False))
+    others = [n for n in linked if n != slug]
+    if others:
+        print("episode picker also changed in: " + ", ".join(others) + "  (upload these too)")
     print(f"preview: python3 -m http.server 4012 --directory {STAGE}  ->  http://127.0.0.1:4012/{show}/{slug}/index.html")
 
 
@@ -432,6 +472,9 @@ def main():
         if name == "takedown":
             c.add_argument("--yes", action="store_true")
         c.set_defaults(fn=fn)
+    k = sub.add_parser("link")
+    k.add_argument("show")
+    k.set_defaults(fn=link)
     sub.add_parser("list").set_defaults(fn=list_books)
     a = p.parse_args()
     a.fn(a)

@@ -46,6 +46,8 @@ This writes `~/Library/Caches/publish-flipbook/<show>/<slug>/` and checks it. `<
 
 **URL names:** if the stem isn't lowercase-with-hyphens, name the URL with `--slug`. Pass the same `--slug` every time after that.
 
+**Episode picker:** every page lists the show's other staged episodes, in slug order. Staging an episode refreshes that list in the others and names the pages that changed: upload those too, or their pickers won't have the new episode. `link <show>` refreshes the lists without restaging anything. The list comes from the staging folder, so stage every published episode of the show on the machine you publish from.
+
 **Cache-busting:** each file URL in the page carries a content hash. A republish can't pair new captions with old audio from the browser cache.
 
 Only audio flipbooks are supported.
